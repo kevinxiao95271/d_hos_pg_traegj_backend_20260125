@@ -1,0 +1,3353 @@
+{
+    "swagger": "2.0",
+    "info": {
+        "description": "\u9356\u8364\u679f\u935d\u4f7a\udcae\uff04\u73f5\u74a7\u6d9a\udcae\uff04\u608a\u7eef\u8364\u7cba\u935a\u5ea3\udcab\udcaf\u93ba\u30e5\u5f5b\u93c2\u56e8\u3002\u951b\u5c7d\u5bd8\u935a\udcab\u7481\u3088\u7609\u9286\u4f7a\u73f5\u74a7\u6d9a\udcae\uff04\u608a\u9286\u4f80\u300d\u9429\udcae\u7ee0\uff04\u608a\u9286\u4f7d\u760e\u7039\uff04\udcae\uff04\u608a\u7edb\u590a\u59db\u9473\u82a5\u0101\u9367\udc97",
+        "version": "1.0.0",
+        "title": "\u9356\u8364\u679f\u935d\u4f7a\udcae\uff04\u73f5\u74a7\u6d9a\udcae\uff04\u608a\u7eef\u8364\u7cba API\u93c2\u56e8\u3002",
+        "contact": {
+            "name": "\u9356\u8364\u679f\u935d\u4f7a\udcae\uff04\u73f5\u74a7\u6d9a\u90f4\u7f01\udc9f"
+        }
+    },
+    "host": "localhost:6161",
+    "basePath": "/",
+    "tags": [
+        {
+            "name": "test-controller",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u9422\u3126\u57db\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u7481\u3088\u7609\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        },
+        {
+            "name": "\u6924\u572d\u6d30\u7ee0\uff04\u608a",
+            "x-order": "2147483647"
+        }
+    ],
+    "paths": {
+        "/api/admin/competitions/{competitionId}/adjustment": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u748b\u51a9\u66a3\u934f\u30e5\u6d3f\u7f01\u64b4\u7049",
+                "description": "\u93b5\u5b2a\u59e9\u748b\u51a9\u66a3\u6924\u572d\u6d30\u9428\u52eb\u53c6\u9365\u5bf8\u59f8\u93ac\udc81",
+                "operationId": "adjustAdvancementUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "name": "isAdvanced",
+                        "in": "query",
+                        "description": "\u93c4\udcaf\u935a\ufe40\u53c6\u9365\udcb4",
+                        "required": true,
+                        "type": "boolean"
+                    },
+                    {
+                        "name": "projectId",
+                        "in": "query",
+                        "description": "\u6924\u572d\u6d30ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/competitions/{competitionId}/advancement": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u934f\u30e5\u6d3f\u6924\u572d\u6d30\u9352\u6944\u3003",
+                "description": "\u947e\u5cf0\u5f47\u93b8\u56e7\u757e\u7ed4\u70b6\u798c\u9428\u52eb\u53c6\u9365\u64ae\u300d\u9429\udcae\u9352\u6944\u3003",
+                "operationId": "getAdvancementListUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6Project\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6Project\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/competitions/{competitionId}/publish-advancement": {
+            "post": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u9359\u621d\u7af7\u934f\u30e5\u6d3f\u7f01\u64b4\u7049",
+                "description": "\u9359\u621d\u7af7\u7ed4\u70b6\u798c\u9428\u52eb\u53c6\u9365\u5bf8\u7ca8\u93cb\udc9c",
+                "operationId": "publishAdvancementUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/competitions/{competitionId}/statistics": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u7ed4\u70b6\u798c\u7f01\u71bb\udcae\u2103\u669f\u93b9\udcae",
+                "description": "\u947e\u5cf0\u5f47\u93b8\u56e7\u757e\u7ed4\u70b6\u798c\u9428\u52ee\udcaf\ufe3e\u7c8f\u7f01\u71bb\udcae\u2103\u669f\u93b9\udcae",
+                "operationId": "getCompetitionStatisticsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/dashboard": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u7ee0\uff04\u608a\u935b\u6a39\u534e\u741b\u3126\u6f98\u93c1\u7248\u5d41",
+                "description": "\u947e\u5cf0\u5f47\u7ee0\uff04\u608a\u935b\u6a39\u534e\u741b\u3126\u6f98\u9428\u52ed\u7cba\u7481\u2103\u669f\u93b9\udcae",
+                "operationId": "getDashboardDataUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/projects": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u6924\u572d\u6d30\u9352\u6944\u3003",
+                "description": "\u93c0\udcaf\u93b8\u4f79\u5bdc\u7ed4\u70b6\u798c\u9286\u4f78\u578e\u7f01\u52e9\udc80\u4f79\u6e80\u93cb\u52e9\udc80\u4f80\u300d\u9429\udcae\u935a\u5d87\u041e\u7edb\u590a\udca4\u6c2d\u6f6f\u6d60\u8235\u7161\u7487\udca2",
+                "operationId": "getProjectsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "query",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "name": "groupCode",
+                        "in": "query",
+                        "description": "\u9352\u55d9\u7c8d\u6d60\uff47\u721c",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "groupType",
+                        "in": "query",
+                        "description": "\u9352\u55d9\u7c8d\u7eeb\u8bf2\u7037",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "institutionName",
+                        "in": "query",
+                        "description": "\u9356\u8364\u679f\u93c8\u70d8\u702f\u935a\u5d87\u041e",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "projectName",
+                        "in": "query",
+                        "description": "\u6924\u572d\u6d30\u935a\u5d87\u041e",
+                        "required": false,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6Project\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6Project\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/projects/{projectId}/group": {
+            "put": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u6924\u572d\u6d30\u9352\u55d9\u7c8d",
+                "description": "\u6dc7\udcae\u93c0\u5f52\u300d\u9429\udcae\u9428\u52eb\u578e\u7f01\u52ea\u4fca\u93ad\udcaf",
+                "operationId": "updateProjectGroupUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "projectId",
+                        "in": "path",
+                        "description": "\u6924\u572d\u6d30ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ProjectGroupUpdateRequest",
+                            "originalRef": "ProjectGroupUpdateRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/projects/{projectId}/reject": {
+            "post": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u93b7\u6394\u7cb7\u6924\u572d\u6d30",
+                "description": "\u93b7\u6394\u7cb7\u6924\u572d\u6d30\u93b6\u30e5\u6095\u9a9e\u8235\u5f41\u6e1a\u6d99\u5ac6\u7f01\u6fc6\u5e2b\u9365\udca0",
+                "operationId": "rejectProjectUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "projectId",
+                        "in": "path",
+                        "description": "\u6924\u572d\u6d30ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "name": "reason",
+                        "in": "query",
+                        "description": "\u93b7\u6394\u7cb7\u9358\u71b7\u6d1c",
+                        "required": true,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/review-tasks": {
+            "get": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u7487\u52eb\udcae\u2032\u6362\u9354\u2033\u57aa\u741b\udca8",
+                "description": "\u93c0\udcaf\u93b8\u4f79\u5bdc\u7ed4\u70b6\u798c\u9286\u4f7d\u760e\u7039\uff04\u88ab\u9368\u5b28\udc80\u4f7a\u59f8\u93ac\u4f79\u7161\u7487\u3223\u760e\u7039\u2032\u6362\u9354\udca1",
+                "operationId": "getReviewTasksUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "query",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "name": "reviewType",
+                        "in": "query",
+                        "description": "\u7487\u52eb\udcae\uff04\u88ab\u9368\udc8b",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "\u6d60\u8bf2\u59df\u9418\u8235\udc80\udc81",
+                        "required": false,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6ReviewTask\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6ReviewTask\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "post": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u9352\u55db\u53a4\u7487\u52eb\udcae\u2032\u6362\u9354\udca1",
+                "description": "\u6d93\u8f70\u7b13\u7039\u8dfa\u578e\u95b0\u5d89\u300d\u9429\udcae\u7487\u52eb\udcae\u2032\u6362\u9354\udca1",
+                "operationId": "assignReviewTaskUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ReviewTaskAssignRequest",
+                            "originalRef": "ReviewTaskAssignRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/admin/review-tasks/{taskId}/reject": {
+            "post": {
+                "tags": [
+                    "\u7ee0\uff04\u608a\u935b\u6a3c\udcae\uff04\u608a"
+                ],
+                "summary": "\u93b7\u6394\u7cb7\u7487\u52eb\udcae\udca1",
+                "description": "\u93b7\u6394\u7cb7\u7487\u52eb\udcae\u2032\u6362\u9354\u2033\u82df\u93bb\u612a\u7df5\u93b7\u6394\u7cb7\u9358\u71b7\u6d1c",
+                "operationId": "rejectReviewUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "reason",
+                        "in": "query",
+                        "description": "\u93b7\u6394\u7cb7\u9358\u71b7\u6d1c",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "taskId",
+                        "in": "path",
+                        "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/auth/login": {
+            "post": {
+                "tags": [
+                    "\u7481\u3088\u7609\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9422\u3126\u57db\u9427\u8bf2\u7d8d",
+                "description": "\u95ab\u6c33\u7e43\u93b5\u5b2b\u6e80\u9359\u5cf0\u62f0\u7035\u55d9\u721c\u9427\u8bf2\u7d8d\u951b\u5c83\u7e51\u9365\u6ff2WT Token",
+                "operationId": "loginUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/LoginRequest",
+                            "originalRef": "LoginRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Map\u82a6string,object\u7984\u7984",
+                            "originalRef": "Result\u82a6Map\u82a6string,object\u7984\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "x-order": "2147483647"
+            }
+        },
+        "/api/auth/me": {
+            "get": {
+                "tags": [
+                    "\u7481\u3088\u7609\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9422\u3126\u57db\u6dc7\u2103\u4f05",
+                "description": "\u93cd\u89c4\u5d41Token\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9427\u8bf2\u7d8d\u9422\u3126\u57db\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getCurrentUserUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/competitions": {
+            "post": {
+                "tags": [
+                    "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u6d98\u7f13\u7ed4\u70b6\u798c",
+                "description": "\u9352\u6d98\u7f13\u93c2\u626e\u6b91\u7ed4\u70b6\u798c\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "createCompetitionUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "competition",
+                        "description": "competition",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/Competition",
+                            "originalRef": "Competition"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Competition\u7984",
+                            "originalRef": "Result\u82a6Competition\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/competitions/available": {
+            "get": {
+                "tags": [
+                    "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u9359\udcaf\u9359\u509a\u59de\u9428\u52ed\u73f5\u74a7\u6d98\u57aa\u741b\udca8",
+                "description": "\u947e\u5cf0\u5f47\u93b5\udc80\u93c8\u590a\u5f72\u9359\u509a\u59de\u9428\u52ed\u73f5\u74a7\u6d97\u4fca\u93ad\udcaf",
+                "operationId": "getAvailableCompetitionsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6Competition\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6Competition\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/competitions/{id}": {
+            "get": {
+                "tags": [
+                    "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93cd\u89c4\u5d41ID\u947e\u5cf0\u5f47\u7ed4\u70b6\u798c\u7487\ufe3d\u510f",
+                "description": "\u93cd\u89c4\u5d41\u7ed4\u70b6\u798cID\u947e\u5cf0\u5f47\u7ed4\u70b6\u798c\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getCompetitionByIdUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Competition\u7984",
+                            "originalRef": "Result\u82a6Competition\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "put": {
+                "tags": [
+                    "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u7ed4\u70b6\u798c",
+                "description": "\u93c7\u5b58\u67ca\u7ed4\u70b6\u798c\u6dc7\u2103\u4f05\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "updateCompetitionUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "competition",
+                        "description": "competition",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/Competition",
+                            "originalRef": "Competition"
+                        }
+                    },
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Competition\u7984",
+                            "originalRef": "Result\u82a6Competition\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "delete": {
+                "tags": [
+                    "\u7ed4\u70b6\u798c\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u72bb\u6ace\u7ed4\u70b6\u798c",
+                "description": "\u9352\u72bb\u6ace\u93b8\u56e7\u757e\u9428\u52ed\u73f5\u74a7\u6db3\u7d19\u95c7\udc80\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "deleteCompetitionUsingDELETE",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/dashboard": {
+            "get": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u6d93\u64b3\udcae\u6735\u534e\u741b\u3126\u6f98\u93c1\u7248\u5d41",
+                "description": "\u947e\u5cf0\u5f47\u6d93\u64b3\udcae\u6735\u534e\u741b\u3126\u6f98\u9428\u52ed\u7cba\u7481\u2103\u669f\u93b9\udcae",
+                "operationId": "getExpertDashboardUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/tasks": {
+            "get": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u93b4\u6220\u6b91\u7487\u52eb\udcae\u2032\u6362\u9354\udca1",
+                "description": "\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u6d93\u64b3\udcae\u5241\u6b91\u7487\u52eb\udcae\u2032\u6362\u9354\u2033\u57aa\u741b\udca8\u951b\u5c7e\u656e\u93b8\u4f79\u5bdc\u9418\u8235\udc80\u4f7a\u74eb\u95ab\udc89",
+                "operationId": "getMyTasksUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "\u6d60\u8bf2\u59df\u9418\u8235\udc80\udc81",
+                        "required": false,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6ReviewTask\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6ReviewTask\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/tasks/{taskId}/confirm": {
+            "post": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u7ead\udcae\u7481\u3086\u5e34\u93c0\u60f0\u760e\u7039\u2032\u6362\u9354\udca1",
+                "description": "\u6d93\u64b3\udcae\u5241\u2018\u7481\u3086\u5e34\u93c0\u60f0\u760e\u7039\u2032\u6362\u9354\udca1",
+                "operationId": "confirmTaskUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "taskId",
+                        "in": "path",
+                        "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/tasks/{taskId}/detail": {
+            "get": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u7487\u52eb\udcae\u00a4\udcaf\ufe3d\u510f",
+                "description": "\u947e\u5cf0\u5f47\u7487\u52eb\udcae\u2032\u6362\u9354\uff04\u6b91\u7487\ufe3e\u7c8f\u6dc7\u2103\u4f05\u935c\u5c83\u760e\u9352\udc86",
+                "operationId": "getReviewDetailUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "taskId",
+                        "in": "path",
+                        "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6ReviewScore\u7984",
+                            "originalRef": "Result\u82a6ReviewScore\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/tasks/{taskId}/project": {
+            "get": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u7487\u52eb\udcae\u2032\u6362\u9354\u2033\udcaf\u7470\u7c32\u9428\u52ef\u300d\u9429\udcae\u7487\ufe3d\u510f",
+                "description": "\u93cd\u89c4\u5d41\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID\u947e\u5cf0\u5f47\u7035\u7470\u7c32\u6924\u572d\u6d30\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getTaskProjectDetailUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "taskId",
+                        "in": "path",
+                        "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/expert/tasks/{taskId}/score": {
+            "post": {
+                "tags": [
+                    "\u7487\u52eb\udcae\u2032\u7b13\u7039\u5241\udcae\uff04\u608a"
+                ],
+                "summary": "\u93bb\u612a\u6c26\u7487\u52eb\udcae\u00a4\u760e\u9352\udc86",
+                "description": "\u6d93\u64b3\udcae\u8235\u5f41\u6d5c\u3089\u300d\u9429\udcae\u9428\u52ee\u760e\u7039\u00a4\u760e\u9352\udc86",
+                "operationId": "submitScoreUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ReviewScoreRequest",
+                            "originalRef": "ReviewScoreRequest"
+                        }
+                    },
+                    {
+                        "name": "taskId",
+                        "in": "path",
+                        "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\udca1ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/institutions": {
+            "get": {
+                "tags": [
+                    "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u9356\u8364\u679f\u93c8\u70d8\u702f\u9352\u6944\u3003",
+                "description": "\u93c0\udcaf\u93b8\u4f79\u5bdc\u93c8\u70d8\u702f\u935a\u5d87\u041e\u9286\u4f7a\u88ab\u9368\u5b28\udc80\u4f7a\u6e37\u6d60\u754c\u74eb\u95ab\udc89",
+                "operationId": "getInstitutionsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "\u93c8\u70d8\u702f\u935a\u5d87\u041e",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "province",
+                        "in": "query",
+                        "description": "\u93b5\udc80\u9366\u3127\u6e37\u6d60\udcbd",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "type",
+                        "in": "query",
+                        "description": "\u93c8\u70d8\u702f\u7eeb\u8bf2\u7037",
+                        "required": false,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6MedicalInstitution\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6MedicalInstitution\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "post": {
+                "tags": [
+                    "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u6d98\u7f13\u9356\u8364\u679f\u93c8\u70d8\u702f",
+                "description": "\u9352\u6d98\u7f13\u93c2\u626e\u6b91\u9356\u8364\u679f\u93c8\u70d8\u702f\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "createInstitutionUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "institution",
+                        "description": "institution",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/MedicalInstitution",
+                            "originalRef": "MedicalInstitution"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6MedicalInstitution\u7984",
+                            "originalRef": "Result\u82a6MedicalInstitution\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/institutions/{institutionId}": {
+            "get": {
+                "tags": [
+                    "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93cd\u89c4\u5d41ID\u947e\u5cf0\u5f47\u9356\u8364\u679f\u93c8\u70d8\u702f\u7487\ufe3d\u510f",
+                "description": "\u93cd\u89c4\u5d41\u93c8\u70d8\u702fID\u947e\u5cf0\u5f47\u93c8\u70d8\u702f\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getInstitutionByIdUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "institutionId",
+                        "in": "path",
+                        "description": "\u93c8\u70d8\u702fID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6MedicalInstitution\u7984",
+                            "originalRef": "Result\u82a6MedicalInstitution\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "put": {
+                "tags": [
+                    "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u9356\u8364\u679f\u93c8\u70d8\u702f\u6dc7\u2103\u4f05",
+                "description": "\u93c7\u5b58\u67ca\u9356\u8364\u679f\u93c8\u70d8\u702f\u6dc7\u2103\u4f05\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "updateInstitutionUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "institution",
+                        "description": "institution",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/MedicalInstitution",
+                            "originalRef": "MedicalInstitution"
+                        }
+                    },
+                    {
+                        "name": "institutionId",
+                        "in": "path",
+                        "description": "\u93c8\u70d8\u702fID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6MedicalInstitution\u7984",
+                            "originalRef": "Result\u82a6MedicalInstitution\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "delete": {
+                "tags": [
+                    "\u9356\u8364\u679f\u93c8\u70d8\u702f\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u72bb\u6ace\u9356\u8364\u679f\u93c8\u70d8\u702f",
+                "description": "\u9352\u72bb\u6ace\u93b8\u56e7\u757e\u9428\u52eb\u5c30\u9424\u6941\u6e80\u93cb\u52f6\u7d19\u95c7\udc80\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "deleteInstitutionUsingDELETE",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "institutionId",
+                        "in": "path",
+                        "description": "\u93c8\u70d8\u702fID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/notifications": {
+            "get": {
+                "tags": [
+                    "\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u93b4\u6220\u6b91\u95ab\u6c31\u7161\u5a11\u581f\u4f05",
+                "description": "\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9422\u3126\u57db\u9428\u52ef\udc80\u6c31\u7161\u5a11\u581f\u4f05\u9352\u6944\u3003\u951b\u5c7e\u656e\u93b8\u4f77\u7c8e\u93c4\u5267\u305a\u93c8\udcaa\u7487\u7ed8\u79f7\u93ad\udcaf",
+                "operationId": "getMyNotificationsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "unreadOnly",
+                        "in": "query",
+                        "description": "\u6d60\u546e\u6a09\u7ec0\u70d8\u6e6d\u7487\udcbb",
+                        "required": false,
+                        "type": "boolean",
+                        "default": false
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6object\u7984",
+                            "originalRef": "Result\u82a6object\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/notifications/read-all": {
+            "post": {
+                "tags": [
+                    "\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93cd\u56ea\udcae\u7248\u588d\u93c8\u5910\udc80\u6c31\u7161\u6d93\u54c4\u51e1\u7487\udcbb",
+                "description": "\u93cd\u56ea\udcae\u677f\u7d8b\u9353\u5d87\u6564\u93b4\u98ce\u6b91\u93b5\udc80\u93c8\u5910\udc80\u6c31\u7161\u5a11\u581f\u4f05\u6d93\u54c4\u51e1\u7487\udcbb",
+                "operationId": "markAllAsReadUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/notifications/unread-count": {
+            "get": {
+                "tags": [
+                    "\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u93c8\udcaa\u7487\u5a5a\udc80\u6c31\u7161\u93c1\u4f34\u567a",
+                "description": "\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9422\u3126\u57db\u9428\u52ec\u6e6d\u7487\u5a5a\udc80\u6c31\u7161\u5a11\u581f\u4f05\u93c1\u4f34\u567a",
+                "operationId": "getUnreadCountUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6int\u7984",
+                            "originalRef": "Result\u82a6int\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/notifications/{notificationId}/read": {
+            "post": {
+                "tags": [
+                    "\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93cd\u56ea\udcae\u4f34\udc80\u6c31\u7161\u6d93\u54c4\u51e1\u7487\udcbb",
+                "description": "\u93cd\u56ea\udcae\u7248\u5bda\u7039\u6c31\u6b91\u95ab\u6c31\u7161\u5a11\u581f\u4f05\u6d93\u54c4\u51e1\u7487\udcbb",
+                "operationId": "markAsReadUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "notificationId",
+                        "in": "path",
+                        "description": "\u95ab\u6c31\u7161ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/projects/my": {
+            "get": {
+                "tags": [
+                    "\u6924\u572d\u6d30\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u93b4\u6220\u6b91\u93b5\udc80\u93c8\u5910\u300d\u9429\udcae",
+                "description": "\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9422\u3126\u57db\u9428\u52ec\u588d\u93c8\u590a\u5f2c\u74a7\u6da2\u300d\u9429\udcae\u9352\u6944\u3003",
+                "operationId": "getMyProjectsUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6Project\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6Project\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/projects/my/{competitionId}": {
+            "get": {
+                "tags": [
+                    "\u6924\u572d\u6d30\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u9422\u3126\u57db\u9366\u3126\u5bda\u7039\u6c31\u73f5\u74a7\u6d97\u8151\u9428\u52ef\u300d\u9429\udcae",
+                "description": "\u93cd\u89c4\u5d41\u7ed4\u70b6\u798cID\u947e\u5cf0\u5f47\u8930\u64b3\u58a0\u9422\u3126\u57db\u9428\u52eb\u5f2c\u74a7\u6da2\u300d\u9429\udcae",
+                "operationId": "getUserProjectUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "competitionId",
+                        "in": "path",
+                        "description": "\u7ed4\u70b6\u798cID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Project\u7984",
+                            "originalRef": "Result\u82a6Project\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/projects/register": {
+            "post": {
+                "tags": [
+                    "\u6924\u572d\u6d30\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u6924\u572d\u6d30\u93b6\u30e5\u6095",
+                "description": "\u9359\u509d\u798c\u9470\u546e\u5f41\u6d5c\u3089\u300d\u9429\udcae\u93b6\u30e5\u6095\u6dc7\u2103\u4f05",
+                "operationId": "registerProjectUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ProjectRegistrationRequest",
+                            "originalRef": "ProjectRegistrationRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Project\u7984",
+                            "originalRef": "Result\u82a6Project\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/projects/{projectId}": {
+            "get": {
+                "tags": [
+                    "\u6924\u572d\u6d30\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u6924\u572d\u6d30\u7487\ufe3d\u510f",
+                "description": "\u93cd\u89c4\u5d41\u6924\u572d\u6d30ID\u947e\u5cf0\u5f47\u6924\u572d\u6d30\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getProjectDetailUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "projectId",
+                        "in": "path",
+                        "description": "\u6924\u572d\u6d30ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Project\u7984",
+                            "originalRef": "Result\u82a6Project\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "put": {
+                "tags": [
+                    "\u6924\u572d\u6d30\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u6924\u572d\u6d30\u6dc7\u2103\u4f05",
+                "description": "\u93c7\u5b58\u67ca\u6924\u572d\u6d30\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "updateProjectUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "projectId",
+                        "in": "path",
+                        "description": "\u6924\u572d\u6d30ID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    },
+                    {
+                        "in": "body",
+                        "name": "request",
+                        "description": "request",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/ProjectRegistrationRequest",
+                            "originalRef": "ProjectRegistrationRequest"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Project\u7984",
+                            "originalRef": "Result\u82a6Project\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/test/hello": {
+            "get": {
+                "tags": [
+                    "test-controller"
+                ],
+                "summary": "hello",
+                "operationId": "helloUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6string\u7984",
+                            "originalRef": "Result\u82a6string\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/users": {
+            "get": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u947e\u5cf0\u5f47\u9422\u3126\u57db\u9352\u6944\u3003",
+                "description": "\u93c0\udcaf\u93b8\u4f79\u5bdc\u7459\u6395\u58ca\u9286\u4f78\udca7\u64b3\u6095\u9286\u4f7a\u6578\u7487\u6fc8\u74eb\u95ab\u590c\u6564\u93b4\udcb7",
+                "operationId": "getUsersUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "name",
+                        "in": "query",
+                        "description": "\u9422\u3126\u57db\u6fee\u64b3\u6095",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "phone",
+                        "in": "query",
+                        "description": "\u93b5\u5b2b\u6e80\u9359\udcb7",
+                        "required": false,
+                        "type": "string"
+                    },
+                    {
+                        "name": "role",
+                        "in": "query",
+                        "description": "\u7459\u6395\u58ca\u7eeb\u8bf2\u7037",
+                        "required": false,
+                        "type": "string"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6List\u82a6SysUser\u7984\u7984",
+                            "originalRef": "Result\u82a6List\u82a6SysUser\u7984\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "post": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u6d98\u7f13\u9422\u3126\u57db",
+                "description": "\u9352\u6d98\u7f13\u93c2\u626e\u6564\u93b4\u51e4\u7d19\u95c7\udc80\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "createUserUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "user",
+                        "description": "user",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/SysUser",
+                            "originalRef": "SysUser"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6SysUser\u7984",
+                            "originalRef": "Result\u82a6SysUser\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/users/{userId}": {
+            "get": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93cd\u89c4\u5d41ID\u947e\u5cf0\u5f47\u9422\u3126\u57db\u7487\ufe3d\u510f",
+                "description": "\u93cd\u89c4\u5d41\u9422\u3126\u57dbID\u947e\u5cf0\u5f47\u9422\u3126\u57db\u9428\u52ee\udcaf\ufe3e\u7c8f\u6dc7\u2103\u4f05",
+                "operationId": "getUserByIdUsingGET",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "description": "\u9422\u3126\u57dbID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6SysUser\u7984",
+                            "originalRef": "Result\u82a6SysUser\u7984"
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "put": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u9422\u3126\u57db\u6dc7\u2103\u4f05",
+                "description": "\u93c7\u5b58\u67ca\u9422\u3126\u57db\u6dc7\u2103\u4f05\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "updateUserUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "in": "body",
+                        "name": "user",
+                        "description": "user",
+                        "required": true,
+                        "schema": {
+                            "$ref": "#/definitions/SysUser",
+                            "originalRef": "SysUser"
+                        }
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "description": "\u9422\u3126\u57dbID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6SysUser\u7984",
+                            "originalRef": "Result\u82a6SysUser\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            },
+            "delete": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u9352\u72bb\u6ace\u9422\u3126\u57db",
+                "description": "\u9352\u72bb\u6ace\u93b8\u56e7\u757e\u9422\u3126\u57db\u951b\u5825\u6e36\u7455\u4f7a\udcae\uff04\u608a\u935b\u6a3b\u6f48\u95c4\u6136\u7d1a",
+                "operationId": "deleteUserUsingDELETE",
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "description": "\u9422\u3126\u57dbID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "204": {
+                        "description": "No Content"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/users/{userId}/reset-password": {
+            "post": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u95b2\u5d87\u7586\u9422\u3126\u57db\u7035\u55d9\u721c",
+                "description": "\u95b2\u5d87\u7586\u9422\u3126\u57db\u7035\u55d9\u721c\u6d93\u6d2a\u7caf\u7481\u3085\u7611\u942e\udc81123456",
+                "operationId": "resetPasswordUsingPOST",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "description": "\u9422\u3126\u57dbID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        },
+        "/api/users/{userId}/status": {
+            "put": {
+                "tags": [
+                    "\u9422\u3126\u57db\u7ee0\uff04\u608a"
+                ],
+                "summary": "\u93c7\u5b58\u67ca\u9422\u3126\u57db\u9418\u8235\udc80\udc81",
+                "description": "\u93c7\u5b58\u67ca\u9422\u3126\u57db\u9428\u52eb\u60ce\u9422\udca8/\u7ec2\u4f7a\u6564\u9418\u8235\udc80\udc81",
+                "operationId": "updateUserStatusUsingPUT",
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "*/*"
+                ],
+                "parameters": [
+                    {
+                        "name": "status",
+                        "in": "query",
+                        "description": "\u9422\u3126\u57db\u9418\u8235\udc80\udc81",
+                        "required": true,
+                        "type": "string"
+                    },
+                    {
+                        "name": "userId",
+                        "in": "path",
+                        "description": "\u9422\u3126\u57dbID",
+                        "required": true,
+                        "type": "integer",
+                        "format": "int64"
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "OK",
+                        "schema": {
+                            "$ref": "#/definitions/Result\u82a6Void\u7984",
+                            "originalRef": "Result\u82a6Void\u7984"
+                        }
+                    },
+                    "201": {
+                        "description": "Created"
+                    },
+                    "401": {
+                        "description": "Unauthorized"
+                    },
+                    "403": {
+                        "description": "Forbidden"
+                    },
+                    "404": {
+                        "description": "Not Found"
+                    }
+                },
+                "security": [
+                    {
+                        "Authorization": [
+                            "global"
+                        ]
+                    }
+                ],
+                "x-order": "2147483647"
+            }
+        }
+    },
+    "securityDefinitions": {
+        "Authorization": {
+            "type": "apiKey",
+            "name": "Authorization",
+            "in": "header"
+        }
+    },
+    "definitions": {
+        "Competition": {
+            "type": "object",
+            "properties": {
+                "createTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9352\u6d98\u7f13\u93c3\u5815\u68ff"
+                },
+                "description": {
+                    "type": "string",
+                    "example": "\u95c8\u3220\u609c\u934f\u3127\u6e37\u9356\u8364\u679f\u93c8\u70d8\u702f\u9428\u52eb\u6427\u7ee0\u2033\u6e40\u5a32\u8bf2\u59e9\u7ed4\u70b6\u798c",
+                    "description": "\u7ed4\u70b6\u798c\u93bb\u5fda\u582a"
+                },
+                "finalEndTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9350\u5ba0\u798c\u7f01\u64b4\u6f6b\u93c3\u5815\u68ff"
+                },
+                "finalStartTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9350\u5ba0\u798c\u5bee\udc80\u6fee\u5b2b\u6902\u95c2\udcb4"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u7ed4\u70b6\u798cID"
+                },
+                "interviewEndTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u941c\u677f\u6e80\u95c8\u3223\u76a5\u7f01\u64b4\u6f6b\u93c3\u5815\u68ff"
+                },
+                "interviewStartTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u941c\u677f\u6e80\u95c8\u3223\u76a5\u5bee\udc80\u6fee\u5b2b\u6902\u95c2\udcb4"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "2025\u9a9e\u5b58\u7989\u59f9\u71ba\u6e37\u9356\u8364\u679f\u935d\u4f7a\udcae\uff04\u73f5\u74a7\udc9b",
+                    "description": "\u7ed4\u70b6\u798c\u935a\u5d87\u041e"
+                },
+                "organizerId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u7f01\u52ed\u7c90\u9470\u5322D"
+                },
+                "registrationEndTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93b6\u30e5\u6095\u7f01\u64b4\u6f6b\u93c3\u5815\u68ff"
+                },
+                "registrationStartTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93b6\u30e5\u6095\u5bee\udc80\u6fee\u5b2b\u6902\u95c2\udcb4"
+                },
+                "reviewEndTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u6d94\ufe42\u6f70\u7487\u52eb\udcae\uff04\u7ca8\u93c9\u71b8\u6902\u95c2\udcb4"
+                },
+                "reviewStartTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u6d94\ufe42\u6f70\u7487\u52eb\udcae\u2033\u7d11\u6fee\u5b2b\u6902\u95c2\udcb4"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "\u93b6\u30e5\u6095\u6d93\udcad",
+                    "description": "\u7ed4\u70b6\u798c\u9418\u8235\udc80\udc81"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93c7\u5b58\u67ca\u93c3\u5815\u68ff"
+                }
+            },
+            "title": "Competition",
+            "description": "\u7ed4\u70b6\u798c\u6dc7\u2103\u4f05"
+        },
+        "LoginRequest": {
+            "type": "object",
+            "required": [
+                "password",
+                "phone"
+            ],
+            "properties": {
+                "password": {
+                    "type": "string",
+                    "example": 123456,
+                    "description": "\u7035\u55d9\u721c"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": 13800138001,
+                    "description": "\u93b5\u5b2b\u6e80\u9359\udcb7"
+                }
+            },
+            "title": "LoginRequest",
+            "description": "\u9427\u8bf2\u7d8d\u7487\u950b\u7730"
+        },
+        "MedicalInstitution": {
+            "type": "object",
+            "properties": {
+                "address": {
+                    "type": "string",
+                    "example": "\u5a34\u6b10\u7759\u942a\u4f79\u6f80\u5bb8\u70b2\u7af6\u7459\uff46\u6581\u74ba\udcaf88\u9359\udcb7",
+                    "description": "\u93c8\u70d8\u702f\u9366\u677f\u6f43"
+                },
+                "code": {
+                    "type": "string",
+                    "example": "ZJDX-02",
+                    "description": "\u93c8\u70d8\u702f\u6d60\uff47\u721c"
+                },
+                "contactPerson": {
+                    "type": "string",
+                    "example": "\u5bee\u72b1\u5bcc\u6d60\udcbb",
+                    "description": "\u9471\u65c2\u90f4\u6d5c\udcba"
+                },
+                "contactPhone": {
+                    "type": "string",
+                    "example": "0571-87783777",
+                    "description": "\u9471\u65c2\u90f4\u9422\u4f43\u763d"
+                },
+                "createTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9352\u6d98\u7f13\u93c3\u5815\u68ff"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u93c8\u70d8\u702fID"
+                },
+                "level": {
+                    "type": "string",
+                    "example": "\u6d93\u590c\u9a87\u9422\u832c\u74d1",
+                    "description": "\u93c8\u70d8\u702f\u7edb\u590c\u9a87"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "\u5a34\u6b10\u7759\u6fb6\u0443\udcad\ufe40\u5c30\u701b\ufe42\u6acc\u95c4\u52eb\u7758\u7ed7\udcac\u6d5c\u5c7d\u5c30\u95c4\udca2",
+                    "description": "\u93c8\u70d8\u702f\u935a\u5d87\u041e"
+                },
+                "type": {
+                    "type": "string",
+                    "example": "\u7f01\u714e\u608e\u9356\u5a5a\u6acc",
+                    "description": "\u93c8\u70d8\u702f\u7eeb\u8bf2\u7037"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93c7\u5b58\u67ca\u93c3\u5815\u68ff"
+                }
+            },
+            "title": "MedicalInstitution",
+            "description": "\u9356\u8364\u679f\u93c8\u70d8\u702f"
+        },
+        "Project": {
+            "type": "object",
+            "properties": {
+                "competitionId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u7ed4\u70b6\u798cID"
+                },
+                "createTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9352\u6d98\u7f13\u93c3\u5815\u68ff"
+                },
+                "groupCode": {
+                    "type": "string",
+                    "example": "A1",
+                    "description": "\u9352\u55d9\u7c8d\u7f02\u682b\u721c"
+                },
+                "groupType": {
+                    "type": "string",
+                    "example": "\u9356\u5a5a\u6acc\u7f01\udc84",
+                    "description": "\u7f01\u52eb\u57c6\u7eeb\u8bf2\u7037"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u6924\u572d\u6d30ID"
+                },
+                "institutionId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u9356\u8364\u679f\u93c8\u70d8\u702fID"
+                },
+                "participantId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u9359\u509d\u798c\u9470\u5322D"
+                },
+                "projectName": {
+                    "type": "string",
+                    "example": "\u93bb\u6130\u73ee\u93ae\uff48\udc80\u546e\u5f27\u93b0\u5fd3\u5bb3\u6924\u572d\u6d30",
+                    "description": "\u6924\u572d\u6d30\u935a\u5d87\u041e"
+                },
+                "projectNo": {
+                    "type": "string",
+                    "example": "2025-001",
+                    "description": "\u6924\u572d\u6d30\u7f02\u6827\u5f7f"
+                },
+                "registrationTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93b6\u30e5\u6095\u93c3\u5815\u68ff"
+                },
+                "status": {
+                    "type": "string",
+                    "example": "\u5bb8\u53c9\u59e4\u935a\udc8d",
+                    "description": "\u6924\u572d\u6d30\u9418\u8235\udc80\udc81"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93c7\u5b58\u67ca\u93c3\u5815\u68ff"
+                }
+            },
+            "title": "Project",
+            "description": "\u9359\u509d\u798c\u6924\u572d\u6d30"
+        },
+        "ProjectGroupUpdateRequest": {
+            "type": "object",
+            "required": [
+                "groupCode",
+                "groupType"
+            ],
+            "properties": {
+                "groupCode": {
+                    "type": "string",
+                    "example": "A1",
+                    "description": "\u9352\u55d9\u7c8d\u7f02\u682b\u721c"
+                },
+                "groupType": {
+                    "type": "string",
+                    "example": "\u9356\u5a5a\u6acc\u7f01\udc84",
+                    "description": "\u7f01\u52eb\u57c6\u7eeb\u8bf2\u7037"
+                }
+            },
+            "title": "ProjectGroupUpdateRequest",
+            "description": "\u6924\u572d\u6d30\u9352\u55d9\u7c8d\u93c7\u5b58\u67ca\u7487\u950b\u7730"
+        },
+        "ProjectMemberDto": {
+            "type": "object",
+            "required": [
+                "name"
+            ],
+            "properties": {
+                "department": {
+                    "type": "string",
+                    "example": "\u9350\u546f\udca7\udc91",
+                    "description": "\u7ec9\u621d\udcae\udca4"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "\u5bee\u72b1\u7b01",
+                    "description": "\u6fee\u64b3\u6095"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "\u6d93\u7ed8\u4e0d\u9356\u8bf2\u7b00",
+                    "description": "\u9471\u5c80\u041e"
+                }
+            },
+            "title": "ProjectMemberDto",
+            "description": "\u6924\u572d\u6d30\u93b4\u612c\u61b3\u6dc7\u2103\u4f05"
+        },
+        "ProjectRegistrationRequest": {
+            "type": "object",
+            "required": [
+                "competitionId",
+                "projectName"
+            ],
+            "properties": {
+                "competitionId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 1,
+                    "description": "\u7ed4\u70b6\u798cID"
+                },
+                "participants": {
+                    "type": "array",
+                    "description": "\u9359\u5099\u7b0c\u9470\u546d\u57aa\u741b\udca8",
+                    "items": {
+                        "$ref": "#/definitions/ProjectMemberDto",
+                        "originalRef": "ProjectMemberDto"
+                    }
+                },
+                "projectName": {
+                    "type": "string",
+                    "example": "\u93bb\u6130\u73ee\u93ae\uff48\udc80\u546e\u5f27\u93b0\u5fd3\u5bb3\u6924\u572d\u6d30",
+                    "description": "\u6924\u572d\u6d30\u935a\u5d87\u041e",
+                    "minLength": 0,
+                    "maxLength": 100
+                },
+                "tutors": {
+                    "type": "array",
+                    "description": "\u6748\u546d\udcaf\u8270\udc80\u546d\u57aa\u741b\udca8",
+                    "items": {
+                        "$ref": "#/definitions/ProjectMemberDto",
+                        "originalRef": "ProjectMemberDto"
+                    }
+                }
+            },
+            "title": "ProjectRegistrationRequest",
+            "description": "\u6924\u572d\u6d30\u93b6\u30e5\u6095\u7487\u950b\u7730"
+        },
+        "Result\u82a6Competition\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "$ref": "#/definitions/Competition",
+                    "originalRef": "Competition"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6Competition\u7984"
+        },
+        "Result\u82a6List\u82a6Competition\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Competition",
+                        "originalRef": "Competition"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6List\u82a6Competition\u7984\u7984"
+        },
+        "Result\u82a6List\u82a6MedicalInstitution\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/MedicalInstitution",
+                        "originalRef": "MedicalInstitution"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6List\u82a6MedicalInstitution\u7984\u7984"
+        },
+        "Result\u82a6List\u82a6Project\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/Project",
+                        "originalRef": "Project"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6List\u82a6Project\u7984\u7984"
+        },
+        "Result\u82a6List\u82a6ReviewTask\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/ReviewTask",
+                        "originalRef": "ReviewTask"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6List\u82a6ReviewTask\u7984\u7984"
+        },
+        "Result\u82a6List\u82a6SysUser\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "array",
+                    "items": {
+                        "$ref": "#/definitions/SysUser",
+                        "originalRef": "SysUser"
+                    }
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6List\u82a6SysUser\u7984\u7984"
+        },
+        "Result\u82a6Map\u82a6string,object\u7984\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "object"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6Map\u82a6string,object\u7984\u7984"
+        },
+        "Result\u82a6MedicalInstitution\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "$ref": "#/definitions/MedicalInstitution",
+                    "originalRef": "MedicalInstitution"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6MedicalInstitution\u7984"
+        },
+        "Result\u82a6Project\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "$ref": "#/definitions/Project",
+                    "originalRef": "Project"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6Project\u7984"
+        },
+        "Result\u82a6ReviewScore\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "$ref": "#/definitions/ReviewScore",
+                    "originalRef": "ReviewScore"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6ReviewScore\u7984"
+        },
+        "Result\u82a6SysUser\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "$ref": "#/definitions/SysUser",
+                    "originalRef": "SysUser"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6SysUser\u7984"
+        },
+        "Result\u82a6Void\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6Void\u7984"
+        },
+        "Result\u82a6int\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6int\u7984"
+        },
+        "Result\u82a6object\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "object"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6object\u7984"
+        },
+        "Result\u82a6string\u7984": {
+            "type": "object",
+            "properties": {
+                "code": {
+                    "type": "integer",
+                    "format": "int32"
+                },
+                "data": {
+                    "type": "string"
+                },
+                "message": {
+                    "type": "string"
+                }
+            },
+            "title": "Result\u82a6string\u7984"
+        },
+        "ReviewScore": {
+            "type": "object",
+            "properties": {
+                "actionScore": {
+                    "type": "number"
+                },
+                "expertId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "highlights": {
+                    "type": "string"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "materialScore": {
+                    "type": "number"
+                },
+                "operationScore": {
+                    "type": "number"
+                },
+                "planScore": {
+                    "type": "number"
+                },
+                "problemScore": {
+                    "type": "number"
+                },
+                "projectId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "reviewScore": {
+                    "type": "number"
+                },
+                "reviewTime": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "shortcomings": {
+                    "type": "string"
+                },
+                "successScore": {
+                    "type": "number"
+                },
+                "taskId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "totalScore": {
+                    "type": "number"
+                }
+            },
+            "title": "ReviewScore"
+        },
+        "ReviewScoreRequest": {
+            "type": "object",
+            "required": [
+                "actionScore",
+                "materialScore",
+                "operationScore",
+                "planScore",
+                "problemScore",
+                "reviewScore",
+                "successScore"
+            ],
+            "properties": {
+                "actionScore": {
+                    "type": "number",
+                    "example": 90.5,
+                    "description": "\u7035\u572d\u74e5\u7039\u70b4\u67e6(D)\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "highlights": {
+                    "type": "string",
+                    "example": "\u6924\u572d\u6d30\u95ab\u5910\udca2\u6a3b\u67ca\u68f0\u6835\u7d1d\u93c1\u7248\u5d41\u9352\u55d8\u703d\u934f\u546d\u578e",
+                    "description": "\u6d5c\udcae\u9410\u7845\u760e\u6d60\udcb7"
+                },
+                "materialScore": {
+                    "type": "number",
+                    "example": 88.5,
+                    "description": "\u74a7\u52ec\u67a1\u935b\u5822\u5e47\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "operationScore": {
+                    "type": "number",
+                    "example": 89.0,
+                    "description": "\u93c1\u7fe0\u7d8b\u6769\u612a\u7d94\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "planScore": {
+                    "type": "number",
+                    "example": 85.5,
+                    "description": "\u7481\u2033\u579d(P)\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "problemScore": {
+                    "type": "number",
+                    "example": 88.0,
+                    "description": "\u95c2\udcae\u68f0\u6a3a\u578e\u93cb\udc90(A)\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "reviewScore": {
+                    "type": "number",
+                    "example": 86.5,
+                    "description": "\u59ab\udc80\u7481\udca8(A)\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                },
+                "shortcomings": {
+                    "type": "string",
+                    "example": "\u7039\u70b4\u67e6\u6769\u56e9\u25bc\u93bb\u5fda\u582a\u6d93\u5d85\udca4\u71bb\udcaf\ufe3e\u7c8f",
+                    "description": "\u6d93\u5d88\u51bb\u6d94\u5b2a\udca4\udc84"
+                },
+                "successScore": {
+                    "type": "number",
+                    "example": 87.0,
+                    "description": "\u93b4\u612c\u59db\u741b\u3127\u5e47(C)\u5bf0\u6940\u578e",
+                    "minimum": 0,
+                    "maximum": 100,
+                    "exclusiveMinimum": false,
+                    "exclusiveMaximum": false
+                }
+            },
+            "title": "ReviewScoreRequest",
+            "description": "\u7487\u52eb\udcae\u00a4\u760e\u9352\u55da\udcaf\u950b\u7730"
+        },
+        "ReviewTask": {
+            "type": "object",
+            "properties": {
+                "assignTime": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "competitionId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "completeTime": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "confirmTime": {
+                    "type": "string",
+                    "format": "date-time"
+                },
+                "expertId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "projectId": {
+                    "type": "integer",
+                    "format": "int64"
+                },
+                "reviewType": {
+                    "type": "string"
+                },
+                "status": {
+                    "type": "string"
+                }
+            },
+            "title": "ReviewTask"
+        },
+        "ReviewTaskAssignRequest": {
+            "type": "object",
+            "required": [
+                "competitionId",
+                "expertId",
+                "projectId",
+                "reviewType"
+            ],
+            "properties": {
+                "competitionId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 1,
+                    "description": "\u7ed4\u70b6\u798cID"
+                },
+                "expertId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 5,
+                    "description": "\u6d93\u64b3\udcae\u799dD"
+                },
+                "projectId": {
+                    "type": "integer",
+                    "format": "int64",
+                    "example": 10,
+                    "description": "\u6924\u572d\u6d30ID"
+                },
+                "reviewType": {
+                    "type": "string",
+                    "example": "\u9352\u6fc6\udcae\udca1",
+                    "description": "\u7487\u52eb\udcae\uff04\u88ab\u9368\udc8b"
+                }
+            },
+            "title": "ReviewTaskAssignRequest",
+            "description": "\u7487\u52eb\udcae\u2032\u6362\u9354\u2033\u578e\u95b0\u5d88\udcaf\u950b\u7730"
+        },
+        "SysUser": {
+            "type": "object",
+            "properties": {
+                "createTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u9352\u6d98\u7f13\u93c3\u5815\u68ff"
+                },
+                "id": {
+                    "type": "integer",
+                    "format": "int64",
+                    "description": "\u9422\u3126\u57dbID"
+                },
+                "name": {
+                    "type": "string",
+                    "example": "\u5bee\u72b2\u5c30\u9422\udc9f",
+                    "description": "\u6fee\u64b3\u6095"
+                },
+                "organization": {
+                    "type": "string",
+                    "example": "\u5a34\u6b10\u7759\u6fb6\u0443\udcad\ufe40\u5c30\u701b\ufe42\u6acc\u95c4\u52eb\u7758\u7ed7\udcac\u6d5c\u5c7d\u5c30\u95c4\udca2",
+                    "description": "\u93b5\udc80\u705e\u70b4\u6e80\u93cb\udc84"
+                },
+                "phone": {
+                    "type": "string",
+                    "example": 13800138001,
+                    "description": "\u93b5\u5b2b\u6e80\u9359\udcb7"
+                },
+                "role": {
+                    "type": "string",
+                    "example": "PARTICIPANT",
+                    "description": "\u7459\u6395\u58ca"
+                },
+                "status": {
+                    "type": "integer",
+                    "format": "int32",
+                    "example": 1,
+                    "description": "\u9418\u8235\udc80\udc81 0-\u7ec2\u4f7a\u6564 1-\u935a\udcaf\u9422\udca8"
+                },
+                "title": {
+                    "type": "string",
+                    "example": "\u6d93\u7ed8\u4e0d\u9356\u8bf2\u7b00",
+                    "description": "\u9471\u5c80\u041e"
+                },
+                "updateTime": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "\u93c7\u5b58\u67ca\u93c3\u5815\u68ff"
+                }
+            },
+            "title": "SysUser",
+            "description": "\u7eef\u8364\u7cba\u9422\u3126\u57db"
+        }
+    }
+}

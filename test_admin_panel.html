@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>管理员面板API测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2 px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        h1 {
+            color: #333;
+            border-bottom: 2px solid #4CAF50;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #666;
+            margin-top: 20px;
+        }
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+        button:hover {
+            background: #45a049;
+        }
+        button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+        .result {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 15px;
+            margin-top: 10px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        .info {
+            background: #e3f2fd;
+            padding: 10px;
+            border-left: 4px solid #2196F3;
+            margin: 10px 0;
+        }
+        .stat {
+            display: inline-block;
+            background: #4CAF50;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            margin: 5px;
+        }
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 管理员面板API测试工具</h1>
+        <div class="info">
+            <strong>说明:</strong> 此工具用于测试后端API是否正常返回数据。如果后端有数据但前端没有显示，说明是前端解析或调用问题。
+        </div>
+
+        <h2>1. 登录</h2>
+        <input type="text" id="phone" placeholder="手机号" value="19000190001">
+        <input type="password" id="password" placeholder="密码" value="123456">
+        <button onclick="login()">登录</button>
+        <div id="loginResult" class="result" style="display:none;"></div>
+
+        <h2>2. 报名与分组 (Projects)</h2>
+        <button onclick="getProjects()">获取项目列表</button>
+        <button onclick="getProjects('comprehensive')">只看综合组</button>
+        <button onclick="getProjects('basic')">只看基层组</button>
+        <div id="projectsResult" class="result" style="display:none;"></div>
+
+        <h2>3. 书评评委 (Review Tasks)</h2>
+        <button onclick="getReviewTasks()">获取全部评审任务</button>
+        <button onclick="getReviewTasks('review')">只看书评</button>
+        <button onclick="getReviewTasks('interview')">只看面谈</button>
+        <div id="reviewTasksResult" class="result" style="display:none;"></div>
+
+        <h2>4. 审查评分情况</h2>
+        <button onclick="getCompletedReviews()">获取已完成评分</button>
+        <button onclick="getPendingReviews()">获取待评审</button>
+        <div id="scoresResult" class="result" style="display:none;"></div>
+
+        <h2>5. 入围管理</h2>
+        <button onclick="getAdvancement()">获取入围项目</button>
+        <button onclick="getStatistics()">获取竞赛统计</button>
+        <div id="advancementResult" class="result" style="display:none;"></div>
+
+        <h2>6. 管理员仪表板</h2>
+        <button onclick="getDashboard()">获取仪表板数据</button>
+        <div id="dashboardResult" class="result" style="display:none;"></div>
+    </div>
+
+    <script>
+        const BASE_URL = 'http://localhost:6161';
+        let token = '';
+
+        async function login() {
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('password').value;
+            const resultDiv = document.getElementById('loginResult');
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ phone, password })
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    token = data.data.token;
+                    resultDiv.innerHTML = `<span class="success">✅ 登录成功!</span>\n\nToken: ${token.substring(0, 50)}...\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 登录失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getProjects(groupType = null) {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('projectsResult');
+            const params = new URLSearchParams({ competitionId: 1 });
+            if (groupType) params.append('groupType', groupType);
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/projects?${params}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const projects = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功! 共 ${projects.length} 个项目</span>\n\n`;
+
+                    projects.slice(0, 5).forEach((p, i) => {
+                        resultDiv.innerHTML += `\n项目 ${i + 1}:\n`;
+                        resultDiv.innerHTML += `  - ID: ${p.id}\n`;
+                        resultDiv.innerHTML += `  - 名称: ${p.projectName || '未知'}\n`;
+                        resultDiv.innerHTML += `  - 编号: ${p.projectNo || '未知'}\n`;
+                        resultDiv.innerHTML += `  - 组别: ${p.groupType || '未分组'} - ${p.groupCode || ''}\n`;
+                        resultDiv.innerHTML += `  - 状态: ${p.status}\n`;
+                    });
+
+                    if (projects.length > 5) {
+                        resultDiv.innerHTML += `\n... 还有 ${projects.length - 5} 个项目\n`;
+                    }
+
+                    resultDiv.innerHTML += `\n\n完整响应:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getReviewTasks(reviewType = null) {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('reviewTasksResult');
+            const params = new URLSearchParams({ competitionId: 1 });
+            if (reviewType) params.append('reviewType', reviewType);
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/review-tasks?${params}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const tasks = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功! 共 ${tasks.length} 个评审任务</span>\n\n`;
+
+                    tasks.slice(0, 5).forEach((t, i) => {
+                        resultDiv.innerHTML += `\n任务 ${i + 1}:\n`;
+                        resultDiv.innerHTML += `  - 任务ID: ${t.id}\n`;
+                        resultDiv.innerHTML += `  - 项目ID: ${t.projectId}\n`;
+                        resultDiv.innerHTML += `  - 专家ID: ${t.expertId}\n`;
+                        resultDiv.innerHTML += `  - 类型: ${t.reviewType}\n`;
+                        resultDiv.innerHTML += `  - 状态: ${t.status}\n`;
+                        resultDiv.innerHTML += `  - 分配时间: ${t.assignTime}\n`;
+                    });
+
+                    if (tasks.length > 5) {
+                        resultDiv.innerHTML += `\n... 还有 ${tasks.length - 5} 个任务\n`;
+                    }
+
+                    resultDiv.innerHTML += `\n\n完整响应:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getCompletedReviews() {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('scoresResult');
+            const params = new URLSearchParams({
+                competitionId: 1,
+                status: 'completed'
+            });
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/review-tasks?${params}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const tasks = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功! 共 ${tasks.length} 个已完成评审</span>\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getPendingReviews() {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('scoresResult');
+            const params = new URLSearchParams({
+                competitionId: 1,
+                status: 'pending'
+            });
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/review-tasks?${params}`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const tasks = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功! 共 ${tasks.length} 个待评审</span>\n\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getAdvancement() {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('advancementResult');
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/competitions/1/advancement`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const projects = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功! 共 ${projects.length} 个入围项目</span>\n\n`;
+
+                    projects.forEach((p, i) => {
+                        resultDiv.innerHTML += `\n入围项目 ${i + 1}:\n`;
+                        resultDiv.innerHTML += `  - ID: ${p.id}\n`;
+                        resultDiv.innerHTML += `  - 名称: ${p.projectName || '未知'}\n`;
+                        resultDiv.innerHTML += `  - 状态: ${p.status}\n`;
+                    });
+
+                    resultDiv.innerHTML += `\n\n完整响应:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getStatistics() {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('advancementResult');
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/competitions/1/statistics`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const stats = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功!</span>\n\n统计数据:\n`;
+
+                    for (const [key, value] of Object.entries(stats)) {
+                        resultDiv.innerHTML += `  - ${key}: ${value}\n`;
+                    }
+
+                    resultDiv.innerHTML += `\n\n完整响应:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+
+        async function getDashboard() {
+            if (!token) {
+                alert('请先登录!');
+                return;
+            }
+
+            const resultDiv = document.getElementById('dashboardResult');
+
+            try {
+                const response = await fetch(`${BASE_URL}/api/admin/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${token}`
+                    }
+                });
+
+                const data = await response.json();
+                resultDiv.style.display = 'block';
+
+                if (data.code === 200) {
+                    const dashboard = data.data;
+                    resultDiv.innerHTML = `<span class="success">✅ 获取成功!</span>\n\n仪表板数据:\n`;
+
+                    for (const [key, value] of Object.entries(dashboard)) {
+                        resultDiv.innerHTML += `  - ${key}: ${value}\n`;
+                    }
+
+                    resultDiv.innerHTML += `\n\n完整响应:\n${JSON.stringify(data, null, 2)}`;
+                } else {
+                    resultDiv.innerHTML = `<span class="error">❌ 获取失败</span>\n\n${JSON.stringify(data, null, 2)}`;
+                }
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.innerHTML = `<span class="error">❌ 请求失败: ${error.message}</span>`;
+            }
+        }
+    </script>
+</body>
+</html>
